@@ -13,6 +13,31 @@
       text-align: center;
       color: #333;
     }
+    #passwordScreen {
+      text-align: center;
+      margin-top: 100px;
+    }
+    #passwordScreen input {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #passwordScreen button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #passwordScreen {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    #passwordScreen input,
+    #passwordScreen button {
+      display: inline-block;
+      margin: 10px auto;
+    }
+
     .question {
       margin-bottom: 20px;
       padding: 15px;
@@ -53,30 +78,52 @@
       border-left: 4px solid #4CAF50;
     }
     header img, footer img {
-    display: block;      /* Makes the image a block element */
-    margin: 0 auto;      /* Centers it horizontally */
-    max-width: 80%;      /* Optional: controls the size */
-    height: auto;        /* Maintain aspect ratio */
+      display: block;
+      margin: 0 auto;
+      max-width: 80%;
+      height: auto;
     }
-
   </style>
 </head>
 <body>
-<header>
+
+<!-- 🔒 Password Screen -->
+<div id="passwordScreen">
+  <h2>Enter Password to Start Quiz</h2>
+  <input type="password" id="quizPassword" placeholder="Enter password">
+  <button onclick="checkPassword()">Submit</button>
+  <p id="errorMsg" style="color:red;"></p>
+</div>
+
+<!-- 🔓 Quiz Content (Initially Hidden) -->
+<div id="quizContent" style="display:none;">
+  <header>
     <img src="WhatsApp Image 2025-09-15 at 19.18.11_53f61c8c.jpg" alt="Header Image">
   </header>
 
-<h1>Java Collections Quiz</h1>
-<form id="quizForm"></form>
+  <h1>Java Collections Quiz</h1>
+  <form id="quizForm"></form>
+  <button type="button" onclick="submitQuiz()">Submit</button>
+  <div id="result"></div>
 
-<button type="button" onclick="submitQuiz()">Submit</button>
-
-<div id="result"></div>
-<footer>
+  <footer>
     <img src="WhatsApp Image 2025-09-15 at 19.18.40_e2da6c5e.jpg" alt="Footer Image">
-</footer>
+  </footer>
+</div>
 
 <script>
+const PASSWORD = "java123"; // 🔑 Change this password
+
+function checkPassword() {
+  const entered = document.getElementById("quizPassword").value;
+  if (entered === PASSWORD) {
+    document.getElementById("passwordScreen").style.display = "none";
+    document.getElementById("quizContent").style.display = "block";
+  } else {
+    document.getElementById("errorMsg").innerText = "Wrong password, try again!";
+  }
+}
+
 const questions = [
   { q: "Which of the following is the root interface of the Java Collections Framework?",
     options: ["List", "Set", "Collection", "Map"],
@@ -247,7 +294,6 @@ questions.forEach((qObj, index) => {
   div.appendChild(opts);
   quizForm.appendChild(div);
 });
-
 
 function submitQuiz() {
   let score = 0;
