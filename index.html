@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java Collections Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .explanation {
+      margin: 10px 0;
+      padding: 10px;
+      background: #f1f1f1;
+      border-left: 4px solid #4CAF50;
+    }
+    header img, footer img {
+    display: block;      /* Makes the image a block element */
+    margin: 0 auto;      /* Centers it horizontally */
+    max-width: 80%;      /* Optional: controls the size */
+    height: auto;        /* Maintain aspect ratio */
+    }
+
+  </style>
+</head>
+<body>
+<header>
+    <img src="WhatsApp Image 2025-09-15 at 19.18.11_53f61c8c.jpg" alt="Header Image">
+  </header>
+
+<h1>Java Collections Quiz</h1>
+<form id="quizForm"></form>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+
+<div id="result"></div>
+<footer>
+    <img src="WhatsApp Image 2025-09-15 at 19.18.40_e2da6c5e.jpg" alt="Footer Image">
+</footer>
+
+<script>
+const questions = [
+  { q: "Which of the following is the root interface of the Java Collections Framework?",
+    options: ["List", "Set", "Collection", "Map"],
+    answer: 2,
+    explanation: "Collection is the root interface for List, Set, and Queue. Map is separate."
+  },
+  { q: "Which of these classes allows duplicate elements?",
+    options: ["HashSet", "TreeSet", "ArrayList", "LinkedHashSet"],
+    answer: 2,
+    explanation: "ArrayList allows duplicates, sets do not."
+  },
+  { q: "Output?\n<pre>List<Integer> list = new ArrayList<>();\nlist.add(10);\nlist.add(20);\nlist.add(10);\nSystem.out.println(list.size());</pre>",
+    options: ["2", "3", "1", "Compilation error"],
+    answer: 1,
+    explanation: "ArrayList accepts duplicates. Size becomes 3."
+  },
+  { q: "Which collection does not allow duplicate keys?",
+    options: ["HashMap", "LinkedHashMap", "TreeMap", "All of the above"],
+    answer: 3,
+    explanation: "All Map implementations disallow duplicate keys."
+  },
+  { q: "Which interface provides methods poll(), peek(), and offer()?",
+    options: ["Map", "Queue", "Set", "List"],
+    answer: 1,
+    explanation: "Queue interface defines these methods."
+  },
+  { q: "Which class implements a resizable array?",
+    options: ["Vector", "ArrayList", "LinkedList", "Both a & b"],
+    answer: 3,
+    explanation: "Both ArrayList and Vector are resizable arrays."
+  },
+  { q: "Output?\n<pre>Set<String> set = new HashSet<>();\nset.add(\"A\");\nset.add(\"B\");\nset.add(\"A\");\nSystem.out.println(set.size());</pre>",
+    options: ["2", "3", "1", "Compilation error"],
+    answer: 0,
+    explanation: "HashSet stores unique elements, so only A and B remain."
+  },
+  { q: "Which of these is synchronized by default?",
+    options: ["ArrayList", "Vector", "HashMap", "TreeMap"],
+    answer: 1,
+    explanation: "Vector is synchronized. ArrayList and HashMap are not."
+  },
+  { q: "Which collection stores elements in insertion order?",
+    options: ["HashSet", "TreeSet", "LinkedHashSet", "PriorityQueue"],
+    answer: 2,
+    explanation: "LinkedHashSet preserves insertion order."
+  },
+  { q: "What is the default initial capacity of an ArrayList?",
+    options: ["5", "10", "15", "16"],
+    answer: 1,
+    explanation: "ArrayList has default capacity of 10."
+  },
+  { q: "Which method is used to remove all elements from a collection?",
+    options: ["delete()", "clear()", "removeAll()", "purge()"],
+    answer: 1,
+    explanation: "clear() removes all elements."
+  },
+  { q: "Which will throw NullPointerException if null key is inserted?",
+    options: ["HashMap", "LinkedHashMap", "TreeMap", "Hashtable"],
+    answer: 3,
+    explanation: "Hashtable does not allow null keys or values."
+  },
+  { q: "Output?\n<pre>Map<Integer, String> map = new HashMap<>();\nmap.put(1, \"A\");\nmap.put(2, \"B\");\nmap.put(1, \"C\");\nSystem.out.println(map.get(1));</pre>",
+    options: ["A", "B", "C", "null"],
+    answer: 2,
+    explanation: "The second put() replaces the first value, so key 1 → C."
+  },
+  { q: "Which interface does TreeSet implement?",
+    options: ["List", "Map", "NavigableSet", "Queue"],
+    answer: 2,
+    explanation: "TreeSet implements NavigableSet."
+  },
+  { q: "Which collection is best suited for FIFO queue?",
+    options: ["Stack", "LinkedList", "HashSet", "TreeMap"],
+    answer: 1,
+    explanation: "LinkedList can implement Queue which follows FIFO."
+  },
+  { q: "Which method of Collections class returns maximum element?",
+    options: ["Collections.max()", "Collections.maximum()", "Collections.greater()", "Collections.top()"],
+    answer: 0,
+    explanation: "Collections.max() finds maximum element."
+  },
+  { q: "Which is true about HashSet?",
+    options: ["Maintains insertion order", "Allows duplicates", "Uses hashing for storage", "Sorted automatically"],
+    answer: 2,
+    explanation: "HashSet uses hashing, does not maintain order."
+  },
+  { q: "Output?\n<pre>List<String> list = new LinkedList<>();\nlist.add(\"X\");\nlist.add(\"Y\");\nlist.remove(0);\nSystem.out.println(list.get(0));</pre>",
+    options: ["X", "Y", "null", "Compilation error"],
+    answer: 1,
+    explanation: "Removing index 0 removes X. Now Y is at index 0."
+  },
+  { q: "Which is not part of Collection framework?",
+    options: ["ArrayList", "LinkedList", "Hashtable", "Enumeration"],
+    answer: 3,
+    explanation: "Enumeration is legacy, not part of Collection framework."
+  },
+  { q: "Output?\n<pre>Queue<Integer> q = new LinkedList<>();\nq.add(1);\nq.add(2);\nq.remove();\nSystem.out.println(q.peek());</pre>",
+    options: ["1", "2", "null", "Compilation error"],
+    answer: 1,
+    explanation: "First remove() removes 1. peek() returns 2."
+  },
+  { q: "Which collection maintains natural ordering?",
+    options: ["TreeSet", "ArrayList", "HashSet", "Vector"],
+    answer: 0,
+    explanation: "TreeSet stores elements in natural sorted order."
+  },
+  { q: "Which method is used to sort a List?",
+    options: ["sort()", "Collections.sort()", "order()", "Arrays.sortList()"],
+    answer: 1,
+    explanation: "Collections.sort() is used to sort lists."
+  },
+  { q: "Which method checks if a collection is empty?",
+    options: ["size()", "isEmpty()", "length()", "checkEmpty()"],
+    answer: 1,
+    explanation: "isEmpty() checks if collection has no elements."
+  },
+  { q: "Which gives faster access by index?",
+    options: ["LinkedList", "ArrayList", "HashSet", "TreeSet"],
+    answer: 1,
+    explanation: "ArrayList provides O(1) access by index."
+  },
+  { q: "Which interface is implemented by HashMap?",
+    options: ["List", "Map", "Collection", "Set"],
+    answer: 1,
+    explanation: "HashMap implements the Map interface."
+  },
+  { q: "Output?\n<pre>Stack<Integer> stack = new Stack<>();\nstack.push(5);\nstack.push(10);\nSystem.out.println(stack.pop());</pre>",
+    options: ["5", "10", "null", "Compilation error"],
+    answer: 1,
+    explanation: "Stack follows LIFO, so pop() removes 10."
+  },
+  { q: "Which collection stores key-value pairs?",
+    options: ["List", "Set", "Map", "Queue"],
+    answer: 2,
+    explanation: "Map stores data as key-value pairs."
+  },
+  { q: "Which class implements LIFO stack?",
+    options: ["ArrayList", "LinkedList", "Stack", "Queue"],
+    answer: 2,
+    explanation: "Stack implements LIFO principle."
+  },
+  { q: "What is the default capacity of HashMap?",
+    options: ["10", "16", "32", "8"],
+    answer: 1,
+    explanation: "HashMap has default capacity of 16 and load factor 0.75."
+  },
+  { q: "Which statement is true about TreeMap?",
+    options: ["Allows null keys", "Stores keys in sorted order", "Maintains insertion order", "Allows duplicate keys"],
+    answer: 1,
+    explanation: "TreeMap stores keys in sorted (natural) order."
+  }
+];
+
+// Render quiz
+const quizForm = document.getElementById("quizForm");
+questions.forEach((qObj, index) => {
+  const div = document.createElement("div");
+  div.classList.add("question");
+  div.innerHTML = `<p><strong>Q${index+1}.</strong> ${qObj.q}</p>`;
+  const opts = document.createElement("div");
+  opts.classList.add("options");
+  qObj.options.forEach((opt, i) => {
+    opts.innerHTML += `
+      <label>
+        <input type="radio" name="q${index}" value="${i}"> ${opt}
+      </label>`;
+  });
+  div.appendChild(opts);
+  quizForm.appendChild(div);
+});
+
+
+function submitQuiz() {
+  let score = 0;
+  let resultHTML = `<h2>Your Results</h2>`;
+  questions.forEach((qObj, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+    const selectedIndex = selected ? parseInt(selected.value) : -1;
+
+    if (selectedIndex === qObj.answer) {
+      score++;
+    }
+
+    resultHTML += `
+      <div class="explanation">
+        <strong>Q${index+1}:</strong> ${qObj.q}<br>
+        <strong>Your Answer:</strong> ${selected ? qObj.options[selectedIndex] : "Not answered"}<br>
+        <strong>Correct Answer:</strong> ${qObj.options[qObj.answer]}<br>
+        <em>Explanation:</em> ${qObj.explanation}
+      </div>
+    `;
+  });
+
+  resultHTML = `<h2>Score: ${score} / ${questions.length}</h2>` + resultHTML;
+  document.getElementById("result").innerHTML = resultHTML;
+}
+</script>
+
+</body>
+</html>
